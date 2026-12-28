@@ -1,0 +1,20 @@
+{
+  "name": "last-bus-home",
+  "version": "1.5.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "levels": "node tools/build-levels.mjs",
+    "test": "node tools/verify-levels.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/doto": "^6.0.0",
+    "@fontsource-variable/overpass": "^6.0.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

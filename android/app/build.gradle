@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' }
+def ks = new Properties()
+def ksFile = rootProject.file('keystore.properties')
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+android {
+    namespace 'com.lastbushome.game'
+    compileSdk 36
+    defaultConfig { applicationId 'com.lastbushome.game'; minSdk 26; targetSdk 36; versionCode 8; versionName '1.5.2' }
+    signingConfigs { release { if (ksFile.exists()) { storeFile rootProject.file(ks['storeFile']); storePassword ks['password']; keyAlias ks['alias']; keyPassword ks['password'] } } }
+    buildTypes { release { minifyEnabled true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'; signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
